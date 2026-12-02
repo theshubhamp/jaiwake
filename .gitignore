@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+dist/
+
+# C++ / Build outputs
+build/
+*.o
+*.a
+*.so
+*.dylib
+
+# Artifacts & datasets (reproducible via Modal / scripts)
+artifacts/
+checkpoints/
+datasets/
+*.jaiw
+!models/*.jaiw
+*.wav
+*.flac
+*.pt
+*.pth
+
+# OS / Editors
+.DS_Store
+.vscode/
+.idea/
