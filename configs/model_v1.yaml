@@ -1,0 +1,61 @@
+# Reproducible architecture specification for jaiwake v1 (Pi 5 Cortex-A76 SDOT target)
+seed: 1337
+
+audio:
+  sample_rate: 16000
+  win_length: 400        # 25 ms
+  hop_length: 160        # 10 ms (100 Hz input frames)
+  n_fft: 512
+  n_mels: 40
+  fmin: 60.0
+  fmax: 7600.0
+  # PCEN parameters (r = 0.5 -> fast sqrtf)
+  pcen_s: 0.04
+  pcen_alpha: 0.98
+  pcen_delta: 2.0
+  pcen_eps: 1.0e-6
+  # Fixed input quantization range for PCEN features [0.0, 4.0] -> int8 [-128, 127]
+  input_min: 0.0
+  input_max: 4.0
+
+num_keywords: 4
+num_phonemes: 44         # Training-only auxiliary phoneme CTC head (discarded at export)
+
+stage1:
+  # Causal stride-2 stem: 100 Hz -> 50 Hz (20 ms tick)
+  stem_channels: 64
+  stem_kernel: 3
+  stem_stride: 2
+  # 6 Causal Depthwise-Separable Residual TCN blocks (~277K INT8 params, fits in Pi 5 512 KB L2)
+  # Format: [in_ch, mid_ch, out_ch, kernel, dilation]
+  # Effective receptive field: 30 ms + (4+8+16+32+16+8)*20 ms = 1,710 ms
+  blocks:
+    - [64,  128,  64, 5, 1]
+    - [64,  128,  96, 5, 2]
+    - [96,  192,  96, 5, 4]
+    - [96,  192, 128, 5, 8]
+    - [128, 256, 128, 5, 4]
+    - [128, 256, 128, 5, 2]
+
+stage2:
+  # Triggered bidirectional micro-verifier over 1.50 s (150 frames @ 100 Hz)
+  window_frames: 150
+  right_context_frames: 16   # Wait 160 ms after Stage-1 spike to observe post-word boundary
+  stem_channels: 64
+  stem_kernel: 5
+  stem_stride: 2
+  # Format: [in_ch, mid_ch, out_ch, kernel, stride, dilation]
+  blocks:
+    - [64,  128,  96, 5, 2, 1]
+    - [96,  192, 128, 5, 2, 1]
+    - [128, 256, 128, 5, 1, 1]
+    - [128, 256, 128, 5, 1, 2]
+  head_hidden: 64
+  temporal_pyramid: true     # 3-zone temporal pyramid pooling [0:7, 7:14, 14:19] (avg + max -> 768)
+
+cascade:
+  # Default per-keyword runtime thresholds (overridable via C API)
+  stage1_thresholds: [0.24, 0.22, 0.22, 0.20]
+  stage2_thresholds: [0.40, 0.42, 0.46, 0.36]
+  smooth_frames: [4, 5, 5, 4]
+  cooldown_frames: [35, 40, 45, 40]

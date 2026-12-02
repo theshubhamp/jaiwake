@@ -1,0 +1,181 @@
+# Canonical keyword definitions for jaiwake v1
+keywords:
+  - id: 0
+    name: jai
+    display: "Jai"
+    ipa:
+      - "dʒaɪ"   # "Jye" (Indian + global English)
+      - "dʒeɪ"   # "Jay"
+    default_stage1_threshold: 0.24
+    default_stage2_threshold: 0.40
+    smooth_frames: 4
+    cooldown_frames: 35
+    confusables:
+      - giant
+      - jayden
+      - jason
+      - japan
+      - jaded
+      - jail
+      - giantess
+      - jive
+      - justify
+      - july
+      - enjoy
+      - joy
+      - dry
+      - try
+      - guy
+      - hi
+      - bye
+      - why
+      - chai
+      - hot chai
+      - chai please
+      - in japan
+      - pie
+      - shy
+      - sky
+      - high
+      - eye
+      - jake
+      - jane
+      - jade
+      - james
+      - join
+      - joint
+      - jar
+      - job
+      - gym
+      - just
+      - day
+      - say
+      - way
+      - pay
+      - play
+      - grey
+      - today
+      - okay
+      - stay
+      - may
+      - ray
+      - hey
+
+  - id: 1
+    name: snoopy
+    display: "Snoopy"
+    ipa:
+      - "snuːpi"
+    default_stage1_threshold: 0.22
+    default_stage2_threshold: 0.42
+    smooth_frames: 5
+    cooldown_frames: 40
+    confusables:
+      - snooze
+      - snobby
+      - spooky
+      - super
+      - scoop
+      - sloppy
+      - sleepy
+      - snappy
+      - snooping
+      - snooping around
+      - snooper
+      - sneaky
+      - soup
+      - soup please
+      - soupy
+      - snoop
+      - stupid
+      - smoothie
+      - swoopy
+      - loop
+      - loopy
+      - groupie
+
+  - id: 2
+    name: alexa
+    display: "Alexa"
+    ipa:
+      - "əˈlɛksə"
+      - "æˈlɛksə"
+    default_stage1_threshold: 0.22
+    default_stage2_threshold: 0.46
+    smooth_frames: 5
+    cooldown_frames: 45
+    confusables:
+      - alex
+      - alexis
+      - alexander
+      - alexia
+      - excellent
+      - an excellent choice
+      - lexicon
+      - election
+      - electric
+      - galaxy
+      - elixir
+      - flexible
+      - lecture
+      - a letter
+      - i'll ask her
+      - a lexer
+      - flex
+      - nexus
+      - texas
+      - annex
+      - relax
+      - selects
+      - collects
+
+  - id: 3
+    name: siri
+    display: "Siri"
+    ipa:
+      - "ˈsɪri"
+      - "ˈsɪəri"
+    default_stage1_threshold: 0.20
+    default_stage2_threshold: 0.36
+    smooth_frames: 4
+    cooldown_frames: 40
+    confusables:
+      - serious
+      - cereal
+      - sorry
+      - city
+      - city hall
+      - in the city
+      - big city
+      - pretty
+      - kitty
+      - pity
+      - witty
+      - gritty
+      - sitting
+      - committee
+      - utility
+      - syria
+      - syrian
+      - sarah
+      - cd
+      - serial
+      - siren
+      - syrup
+      - theory
+      - series
+      - tv series
+      - silly
+      - scary
+      - starry
+      - see me
+      - ceiling
+      - cherry
+      - sherry
+      - surrey
+      - zero
+      - hero
+      - eerie
+      - weary
+      - fury
+      - curry

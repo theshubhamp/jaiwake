@@ -1,0 +1,42 @@
+[project]
+name = "jaiwake"
+version = "0.1.0"
+description = "Purpose-built multi-hotword detector (Jai, Snoopy, Alexa, Siri) with native C++20 ARMv8.2 SDOT inference for Raspberry Pi 5."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "numpy>=1.26,<3.0",
+    "pyyaml>=6.0",
+    "torch>=2.3",
+    "scipy>=1.13",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+train = [
+    "torchaudio>=2.3",
+    "soundfile>=0.12",
+    "pyarrow>=17.0",
+    "tqdm>=4.66",
+    "modal>=0.64",
+]
+synth = [
+    "kokoro>=0.9",
+    "piper-tts>=1.2",
+    "edge-tts>=6.1",
+    "datasets>=2.19",
+]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["jaiwake*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
